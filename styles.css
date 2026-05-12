@@ -1,0 +1,157 @@
+/* Reset básico para garantir que o layout se comporte bem */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #1a1a1a; /* Um cinza bem escuro, estilo Arch */
+    font-family: sans-serif;
+    gap: 20px;
+}
+
+.game-title {
+    color: #00ff41;
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+    margin-bottom: 10px;
+}
+
+.board {
+    display: grid;
+    /* Aqui está a mágica: 3 colunas de tamanhos iguais */
+    grid-template-columns: repeat(3, 100px);
+    /* 3 linhas de tamanhos iguais */
+    grid-template-rows: repeat(3, 100px);
+    gap: 10px;
+    background-color: #333; /* Cor das "linhas" do tabuleiro */
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    background-color: #242424;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #00ff41; /* Verde clássico de terminal */
+    cursor: pointer;
+    transition: all 0.2s ease, transform 0.1s ease;
+}
+
+/* Efeito de hover para dar feedback ao usuário */
+.cell:hover {
+    background-color: #2a2a2a;
+    transform: scale(1.02);
+}
+
+.cell:active {
+    background-color: #303030;
+    transform: scale(0.99);
+}
+
+/* Classe utilitária para quando o jogo acabar ou a célula estiver ocupada */
+.cell:not(:empty) {
+    cursor: not-allowed;
+    animation: popIn 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* O Overlay - Fundo que bloqueia o clique no tabuleiro */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); /* Blackout quase total */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+/* Classe para esconder o modal no JS */
+.hidden {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* O Card do Modal */
+.modal-content {
+    background-color: #242424;
+    padding: 2rem;
+    border: 2px solid #333;
+    border-radius: 4px; /* Bordas mais retas, estilo industrial */
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    min-width: 300px;
+}
+
+.modal-title {
+    color: #00ff41; /* Verde Terminal */
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Botões Estilizados */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 2px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0 10px;
+    text-transform: uppercase;
+    transition: transform 0.1s, filter 0.2s;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-primary {
+    background-color: #00ff41;
+    color: #000;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+.btn-danger {
+    background-color: #ff3e3e;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 0 10px rgba(255, 62, 62, 0.3);
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

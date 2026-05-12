@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="overlay hidden"></div>
+
+    <h1 class="game-title">Jogo da Velha</h1>
+    <button id="replay-btn" type="button" class="btn btn-primary hidden" data-action="replay">Jogar novamente</button>
+
+    <div class="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+    </div>  
+
+    <div class="modal hidden">
+        <div class="modal-content">
+            <h3 class="modal-title"></h3>
+            <button type="button" class="btn btn-primary" data-action="replay">Jogar novamente</button>
+            <button type="button" class="btn btn-danger" data-action="stop">Parar</button>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
